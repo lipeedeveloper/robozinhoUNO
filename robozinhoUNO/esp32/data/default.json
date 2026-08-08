@@ -1,0 +1,19 @@
+{
+  "wifi": {
+    "ssid": "YOUR_SSID",
+    "password": "YOUR_PASSWORD"
+  },
+  "groq": {
+    "api_key": "",
+    "model": "groq-small",
+    "temperature": 0.7,
+    "max_tokens": 512,
+    "base_url": "https://api.groq.ai/v1/llms",
+    "timeout_ms": 10000,
+    "system_prompt": "Você é Robo, um pequeno robô físico inteligente. Você conversa de maneira natural, clara e relativamente curta. Possui sensores e componentes físicos. Nunca diga que executou uma ação física se ela não foi realmente executada. Quando precisar realizar uma ação física, utilize as ferramentas disponíveis. Conheça sempre as capacidades atuais do robô."
+  },
+  "robot": {
+    "name": "Robo",
+    "mode": "COMPANION"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Robo Dashboard</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 16px; }
+    button { margin: 8px 0; padding: 8px 12px; }
+    pre { background: #f2f2f2; padding: 12px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Robo — Dashboard</h1>
+  <section>
+    <h2>Status</h2>
+    <pre id="status">Loading...</pre>
+  </section>
+  <section>
+    <h2>Controls</h2>
+    <button id="head-left">Head Left</button>
+    <button id="head-center">Head Center</button>
+    <button id="head-right">Head Right</button>
+    <button id="beep">Beep</button>
+    <button id="rescan">Rescan Hardware</button>
+    <pre id="feedback"></pre>
+  </section>
+  <script>
+    async function load() {
+      const res = await fetch('/api/status');
+      const j = await res.json();
+      document.getElementById('status').innerText = JSON.stringify(j, null, 2);
+    }
+
+    async function sendCommand(action, value) {
+      const body = { type: 'command', id: Date.now(), action, value };
+      const res = await fetch('/api/exec', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const json = await res.json();
+      document.getElementById('feedback').innerText = JSON.stringify(json, null, 2);
+    }
+
+    document.getElementById('head-left').onclick = () => sendCommand('head', 'left');
+    document.getElementById('head-center').onclick = () => sendCommand('head', 'center');
+    document.getElementById('head-right').onclick = () => sendCommand('head', 'right');
+    document.getElementById('beep').onclick = () => sendCommand('beep', '');
+    document.getElementById('rescan').onclick = () => alert('Rescan not implemented in skeleton');
+
+    load();
+  </script>
+</body>
+</html>
